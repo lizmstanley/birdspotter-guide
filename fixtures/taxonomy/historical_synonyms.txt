@@ -1,0 +1,16 @@
+# Curated historical and regional North American bird names for Minnesota usage.
+# Typed format: <kind>: <historical name(s)> -> <target name(s)> [# note]
+renamed: Oldsquaw -> Long-tailed Duck
+renamed: Common Snipe -> Wilson's Snipe
+renamed: Saw-whet Owl -> Northern Saw-whet Owl
+renamed: Gray Jay -> Canada Jay
+renamed: Florida Gallinule, Common Moorhen -> Common Gallinule # Minnesota usage refers to New World species
+renamed: Robin -> American Robin
+renamed: Cardinal -> Northern Cardinal
+lumped: Blue Goose -> Snow Goose
+lumped: Thayer's Gull -> Iceland Gull
+lumped: Common Redpoll, Hoary Redpoll -> Redpoll
+lumped: Myrtle Warbler, Audubon's Warbler -> Yellow-rumped Warbler
+lumped: Slate-colored Junco, Oregon Junco -> Dark-eyed Junco
+split: Traill's Flycatcher -> Alder Flycatcher | Willow Flycatcher
+split: Rufous-sided Towhee -> Eastern Towhee | Spotted Towhee
