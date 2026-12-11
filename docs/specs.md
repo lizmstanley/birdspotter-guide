@@ -1,6 +1,6 @@
 # birdspotter-guide: Project Specification Suite
 
-This document splits `birdspotter-guide` into eleven small, independently shippable specs sized for one cohesive PR each, following `~/vscode/liz-factory/skills/spec/SKILL.md` and `~/vscode/liz-factory/skills/create-issue/SKILL.md`.
+This document splits `birdspotter-guide` into eleven small, independently shippable specs sized for one cohesive PR each.
 
 All architectural frame decisions trace to [docs/reframe.md](reframe.md) (Option B selected: Embedded 4-Layer Local-First Stack with SQLite/FTS5 + H3, served behind a thin stateless API for a `birdspotter`/`cbc-scout`-styled PWA).
 
@@ -36,8 +36,8 @@ Set up the `birdspotter-guide` repository with unified agent instructions and a 
 The repository passes linting, formatting, strict type checking, and automated tests from a fresh checkout, exposes one short root agent instruction set wired for Claude Code, Codex, Cursor, Copilot, and Gemini CLI, and resolves current English names, scientific names, historical Minnesota journal names, splits, lumps, and taxonomic ancestors (genus, subfamily, family, order) against the updated North American bird checklist. Every lookup returns a structured resolution record distinguishing exact matches from historical synonyms and multi-species splits, with zero habitat, geography, or policy logic inside the taxonomy layer.
 
 ### Scope
-- Populate `~/vscode/birdspotter-guide` following `~/vscode/liz-factory/templates/python-service` (without clobbering `.git` or `README.md`): `pyproject.toml`, CI workflow (`ruff check`, `ruff format --check`, `mypy`, `pytest`), `.gitignore` (ignoring local `data/`, `cache/`, `output/`, `*.sqlite`).
-- Author root `AGENTS.md` (<=150 target lines, strictly <=200 lines and <=16 KiB per `liz-factory:agent-instructions`), root `CLAUDE.md` (`@AGENTS.md` on line 1), and `.gemini/settings.json` (`{"context": {"fileName": ["AGENTS.md"]}}`).
+- Populate `~/vscode/birdspotter-guide` with the standard Python service scaffold (without clobbering `.git` or `README.md`): `pyproject.toml`, CI workflow (`ruff check`, `ruff format --check`, `mypy`, `pytest`), `.gitignore` (ignoring local `data/`, `cache/`, `output/`, `*.sqlite`).
+- Author root `AGENTS.md` (<=150 target lines, strictly <=200 lines and <=16 KiB), root `CLAUDE.md` (`@AGENTS.md` on line 1), and `.gemini/settings.json` (`{"context": {"fileName": ["AGENTS.md"]}}`).
 - Build `src/birdspotter_guide/taxonomy/`:
   - Importer for `~/aou_data/NACC_list_species (4).csv` keyed on AOS NACC `id` (`taxon_id`), capturing `common_name`, `scientific_name`, `order`, `family`, `subfamily`, `genus`, `rank`, `annotation`, and status flags.
   - Historical name and synonym crosswalk importer consuming MOU `aou`/`bird` (`previous_species`, `base_species`) and curated synonym rules from `~/vscode/loon-graphrag/src/loon_graphrag/historical_names.txt`, recording `resolution_kind` (`current`, `renamed`, `lumped`, `split`, `spelling_variant`).
@@ -51,7 +51,7 @@ The repository passes linting, formatting, strict type checking, and automated t
 ### Constraints
 - Project name is `birdspotter-guide` (Python package `birdspotter_guide`).
 - Raw MOU database dumps (`~/moumn_data/db/`) and private reference exports (`~/moumn_data/reference/`) must never be committed (`~/moumn_data/tools/reference_export/README.md`).
-- Root `AGENTS.md`, `CLAUDE.md`, and `.gemini/settings.json` must obey `~/vscode/liz-factory/skills/agent-instructions/SKILL.md`.
+- Root `AGENTS.md` must stay concise (<=200 lines and <=16 KiB), `CLAUDE.md` must have bare `@AGENTS.md` on line 1, and `.gemini/settings.json` must load `AGENTS.md`.
 
 ### Decisions
 - **Architecture frame:** Option B (Embedded 4-Layer Local-First Stack with SQLite/FTS5 + H3 and thin read-only PWA API). Rejected Options A, C, and D per [docs/reframe.md](reframe.md).
@@ -362,19 +362,19 @@ A user opens the PWA on a phone or desktop, searches where to look for a species
 
 ---
 
-## Spec 10: Cross-Tool `adapt-region` Skill and `liz-factory` Audits
+## Spec 10: Cross-Tool `adapt-region` Skill and Instruction Audits
 
 ### Problem
 `birdspotter-guide` starts with Minnesota as its first configured region, but birders and engineers in other states or provinces will want to build local spatial packs, regional seasonality/status inputs, local habitat feeds, and regional ecology rules for their own area without reverse-engineering the codebase or burning excessive agent tokens on raw GIS/CSV inspection.
 
 ### Goal
-Provide a concise, cross-tool AI agent skill and local validation script so contributors can adapt `birdspotter-guide` to any new state or region safely and cheaply, and audit both the skill and repository agent instructions against `liz-factory` efficiency and layout standards.
+Provide a concise, cross-tool AI agent skill and local validation script so contributors can adapt `birdspotter-guide` to any new state or region safely and cheaply, and audit both the skill and repository agent instructions for token efficiency and layout hygiene.
 
 ### Outcome
-A contributor opens `birdspotter-guide` in Claude Code, Codex, Cursor, Copilot, or Gemini CLI and runs the `adapt-region` skill to configure a new state or region (for example, Wisconsin or Oregon): a local standard-library validation script checks bounding boxes, H3 spatial packs, local seasonal/status tables, ecology rule coverage, and privacy/leakage invariants in one structured JSON summary, while the skill guides bounded discovery of open-licensed state GIS feeds and regional ecology gaps. Both the new skill and the root instruction files pass `liz-factory:review-skill-efficiency` and `liz-factory:agent-instructions` audit checks with zero blocking findings.
+A contributor opens `birdspotter-guide` in Claude Code, Codex, Cursor, Copilot, or Gemini CLI and runs the `adapt-region` skill to configure a new state or region (for example, Wisconsin or Oregon): a local standard-library validation script checks bounding boxes, H3 spatial packs, local seasonal/status tables, ecology rule coverage, and privacy/leakage invariants in one structured JSON summary, while the skill guides bounded discovery of open-licensed state GIS feeds and regional ecology gaps. Both the new skill and the root instruction files pass skill-efficiency and agent-instruction audit checks with zero blocking findings.
 
 ### Scope
-- Author `.agents/skills/adapt-region/SKILL.md` (following the pattern in `~/vscode/birdspotter-microhabitats/.agents/skills/adapt-region/SKILL.md` and engineered from day one against `~/vscode/liz-factory/skills/review-skill-efficiency/SKILL.md`):
+- Author `.agents/skills/adapt-region/SKILL.md` (following the pattern in `~/vscode/birdspotter-microhabitats/.agents/skills/adapt-region/SKILL.md` and designed from day one for token efficiency):
   - Short frontmatter `description` (loaded in every session).
   - Stable instructions first, user-specific region parameters last (prompt-cache friendly).
   - Zero rationale/history essays or duplicated `AGENTS.md` rules.
@@ -382,21 +382,21 @@ A contributor opens `birdspotter-guide` in Claude Code, Codex, Cursor, Copilot, 
 - Build `.agents/skills/adapt-region/scripts/validate_region.py` (Python stdlib only; "code decides, model judges"):
   - Validates region TOML/YAML config, verifies local private data folders are gitignored, checks H3 pack row counts and coverage, audits ontology validation and ecology rule coverage for the region's common yard/target species, and asserts zero PII, zero `private_outreach_candidate` leaks, and zero sensitive-species point pins.
   - Emits one compact JSON report so the agent never reads large raw CSVs, GeoJSONs, or SQLite dumps into context.
-- Run and record two `liz-factory` audits before merging PR-10:
-  - `liz-factory:review-skill-efficiency` against `.agents/skills/adapt-region/SKILL.md` and `scripts/validate_region.py` (cutting any redundant context, repeated reads, or unbounded loops).
-  - `liz-factory:agent-instructions` audit mode against root `AGENTS.md`, `CLAUDE.md`, and `.gemini/settings.json` (confirming <=200 lines / <=16 KiB, section order, verified commands, and zero drift).
+- Run and record two audits before merging PR-10:
+  - Skill-efficiency review against `.agents/skills/adapt-region/SKILL.md` and `scripts/validate_region.py` (cutting any redundant context, repeated reads, or unbounded loops).
+  - Agent-instructions audit against root `AGENTS.md`, `CLAUDE.md`, and `.gemini/settings.json` (confirming <=200 lines / <=16 KiB, section order, verified commands, and zero drift).
 
 ### Non-goals
 - Scraping paywalled or member-only state ornithological databases.
 - Automatically downloading commercial or restricted GIS layers.
 
 ### Constraints
-- Must pass `~/vscode/liz-factory/skills/agent-instructions/SKILL.md` audit rules (<=200 lines / 16 KiB root `AGENTS.md`, bare `@AGENTS.md` on line 1 of `CLAUDE.md`, valid `.gemini/settings.json`).
-- Must pass `~/vscode/liz-factory/skills/review-skill-efficiency/SKILL.md` review criteria (short description, script-driven mechanical checks, bounded loops, no duplicated rules).
+- Must pass agent-instruction hygiene rules (<=200 lines / 16 KiB root `AGENTS.md`, bare `@AGENTS.md` on line 1 of `CLAUDE.md`, valid `.gemini/settings.json`).
+- Must pass skill-efficiency review criteria (short description, script-driven mechanical checks, bounded loops, no duplicated rules).
 - Must enforce Spec 03 privacy and sensitive-species invariants for every adapted region.
 
 ### Decisions
-- **Bundle a stdlib-only `validate_region.py` script inside `.agents/skills/adapt-region/scripts/`:** Mirrors `birdspotter-microhabitats`'s `check_inputs.py` and directly satisfies `review-skill-efficiency` Rule 3 ("Model work a script can do: fetching, filtering, counting, parsing, formatting, and gates"). Source: `~/vscode/liz-factory/skills/review-skill-efficiency/SKILL.md` and `~/vscode/birdspotter-microhabitats/.agents/skills/adapt-region/SKILL.md`.
+- **Bundle a stdlib-only `validate_region.py` script inside `.agents/skills/adapt-region/scripts/`:** Mirrors `birdspotter-microhabitats`'s `check_inputs.py` so mechanical fetching, filtering, counting, parsing, formatting, and validation gates run in code rather than burning agent tokens. Source: `~/vscode/birdspotter-microhabitats/.agents/skills/adapt-region/SKILL.md`.
 
 ---
 

@@ -62,7 +62,7 @@ To serve both cleanly in the same series:
    - Why Option 1 (static PWA matching `birdspotter`/`cbc-scout` + thin read-only server API) respects MOU data boundaries while keeping costs near zero.
    - How Bring-Your-Own-Key eBird nearby sightings work browser-to-eBird with 6-hour caching and `birding-schema` validation.
    - Keeping LLMs strictly *above* the Semantic Layer via read-only stdio MCP.
-   - Letting anyone adapt `birdspotter-guide` to their own state using a token-efficient `adapt-region` skill (`validate_region.py` + `liz-factory` discipline).
+   - Letting anyone adapt `birdspotter-guide` to their own state using a token-efficient `adapt-region` skill (paired with a local `validate_region.py` script).
 
 ---
 
